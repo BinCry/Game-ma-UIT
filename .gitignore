@@ -24,6 +24,7 @@ crash.dmp
 *.csproj
 *.sln
 *.slnx
+.vsconfig
 *.user
 *.userprefs
 *.pidb
