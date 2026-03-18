@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3851fe0a336e56448b365a27acd7b847, type: 3}
+  m_Name: chapter.e_main
+  m_EditorClassIdentifier: Project404.Runtime::Project404.Runtime.Data.ChapterDefinition
+  definitionId: chapter.e_main
+  chapterName: "T\xF2a E"
+  synopsis: 
+  sceneName: E_Main
+  nextChapterId: chapter.central_library
+  objectives:
+  - {fileID: 11400000, guid: b5f8b827d40308641967bbc21fa92b03, type: 2}
+  checkpoints: []

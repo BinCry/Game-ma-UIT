@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9bb53bcd9b889d640a8bb5dab9c32d2b, type: 3}
+  m_Name: GameDatabase
+  m_EditorClassIdentifier: Project404.Runtime::Project404.Runtime.Data.GameDatabase
+  chapters:
+  - {fileID: 11400000, guid: a9a74f69708a9bc4ba57c32f8e46bc22, type: 2}
+  - {fileID: 11400000, guid: f1eed4a42e0089d41853541ac9ad7950, type: 2}
+  - {fileID: 11400000, guid: 440ff59e41cf12a409e468953eff5ee9, type: 2}
+  - {fileID: 11400000, guid: 2bc071a051157ac4fb378b3abe85e53b, type: 2}
+  - {fileID: 11400000, guid: 2d7c8b1f2abddbb4d9f68df052c71868, type: 2}
+  - {fileID: 11400000, guid: 687100dc08f825842a335f4f2d1b7482, type: 2}
+  - {fileID: 11400000, guid: d4ffcd31ecb678d43a89c506b0625afe, type: 2}
+  puzzles: []
+  terminalCommands: []
+  encounters: []
+  loreEntries: []
+  endings:
+  - {fileID: 11400000, guid: cb88931a34005e245a63a3e7ee33458a, type: 2}
+  - {fileID: 11400000, guid: ba93515f5c789e042a5172f1e9078e88, type: 2}

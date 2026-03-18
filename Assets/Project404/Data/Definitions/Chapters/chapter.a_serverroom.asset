@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3851fe0a336e56448b365a27acd7b847, type: 3}
+  m_Name: chapter.a_serverroom
+  m_EditorClassIdentifier: Project404.Runtime::Project404.Runtime.Data.ChapterDefinition
+  definitionId: chapter.a_serverroom
+  chapterName: Server Room
+  synopsis: 
+  sceneName: A_ServerRoom
+  nextChapterId: 
+  objectives:
+  - {fileID: 11400000, guid: bc26e9ba49622604c840a73c480fad59, type: 2}
+  checkpoints: []
