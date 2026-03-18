@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: chapter.e_floor13
   m_EditorClassIdentifier: Project404.Runtime::Project404.Runtime.Data.ChapterDefinition
   definitionId: chapter.e_floor13
-  chapterName: "T\u1EA7ng 13"
-  synopsis: 
+  chapterName: Tang 13
+  synopsis: Khong gian bi keo dai vo han, day ban may tu go code trong bong toi.
   sceneName: E_Floor13
   nextChapterId: chapter.a_serverroom
   objectives:
-  - {fileID: 11400000, guid: 542e72926b1900948840b84af430dc14, type: 2}
+  - {fileID: 11400000, guid: 7591b954d3e24c04f920c087945f523a, type: 2}
   checkpoints: []

@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Project404.Runtime::Project404.Runtime.Data.EndingConditionDefinition
   definitionId: ending.merge
   title: Merge With The Compiler
-  description: 
+  description: Ban tro thanh mot phan cua tang 13 de giu lai du lieu.
   resultSceneName: Ending_Bad
-  requiredCompletedObjectiveIds: []
+  requiredCompletedObjectiveIds:
+  - obj.chapter.a_serverroom

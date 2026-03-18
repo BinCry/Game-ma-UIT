@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56aea81dad2dcae46b36be38f14d04cb, type: 3}
+  m_Name: puzzle.b_storage
+  m_EditorClassIdentifier: Project404.Runtime::Project404.Runtime.Data.PuzzleDefinition
+  definitionId: puzzle.b_storage
+  title: Soul Link Recovery
+  prompt: Phuc hoi file la trong kho cu.
+  acceptedCommandIds:
+  - cmd.scan
+  completionObjectiveId: obj.chapter.b_storage
+  successLoreId: lore.2012
+  successResponse: 'Soul_Link.exe da duoc khoi phuc. Tin nhan moi: ''Tim toi o tang
+    13 toa E...''.'
+  failureResponse: Archive van bi nhieu, tieng quat server re re hon.
+  failureMentalPenalty: 8
+  maxAttempts: 3
+  availableAtStart: 1

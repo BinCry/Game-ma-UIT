@@ -11,6 +11,7 @@ namespace Project404.Runtime.Core
         bool TrySolvePuzzle(string puzzleId, string commandId, string[] arguments, out string output);
         void CompleteObjective(string objectiveId);
         void UnlockLore(string loreId);
+        void TriggerEnding(string endingId);
     }
 
     public sealed class TerminalCommandProcessor
@@ -96,6 +97,11 @@ namespace Project404.Runtime.Core
             if (!string.IsNullOrWhiteSpace(definition.RevealsLoreId))
             {
                 context.UnlockLore(definition.RevealsLoreId);
+            }
+
+            if (!string.IsNullOrWhiteSpace(definition.TriggerEndingId))
+            {
+                context.TriggerEnding(definition.TriggerEndingId);
             }
 
             return new TerminalExecutionResult

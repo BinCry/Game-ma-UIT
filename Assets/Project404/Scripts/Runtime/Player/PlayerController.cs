@@ -55,15 +55,22 @@ namespace Project404.Runtime.Player
         private void OnEnable()
         {
             inputActions?.Enable();
+            LockCursor(true);
         }
 
         private void OnDisable()
         {
             inputActions?.Disable();
+            LockCursor(false);
         }
 
         private void Update()
         {
+            if (phoneTerminalSystem != null)
+            {
+                LockCursor(!phoneTerminalSystem.IsOpen);
+            }
+
             HandleLook();
             HandleMovement();
             HandleActions();
@@ -129,20 +136,32 @@ namespace Project404.Runtime.Player
 
         private void HandleActions()
         {
-            if (interactAction != null && interactAction.WasPressedThisFrame())
-            {
-                interactionSystem?.TryInteract(gameObject);
-            }
-
             if (Keyboard.current != null && Keyboard.current.tabKey.wasPressedThisFrame)
             {
                 phoneTerminalSystem?.Toggle();
+                return;
+            }
+
+            if (phoneTerminalSystem != null && phoneTerminalSystem.IsOpen)
+            {
+                return;
+            }
+
+            if (interactAction != null && interactAction.WasPressedThisFrame())
+            {
+                interactionSystem?.TryInteract(gameObject);
             }
 
             if (Keyboard.current != null && Keyboard.current.fKey.wasPressedThisFrame && flashlight != null)
             {
                 flashlight.enabled = !flashlight.enabled;
             }
+        }
+
+        private static void LockCursor(bool locked)
+        {
+            Cursor.lockState = locked ? CursorLockMode.Locked : CursorLockMode.None;
+            Cursor.visible = !locked;
         }
     }
 }

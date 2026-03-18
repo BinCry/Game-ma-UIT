@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd6e72b6938919345bc17ace1057642b, type: 3}
+  m_Name: cmd.scan
+  m_EditorClassIdentifier: Project404.Runtime::Project404.Runtime.Data.TerminalCommandDefinition
+  definitionId: cmd.scan
+  commandText: scan
+  aliases:
+  - recover
+  - decode
+  description: Quet va khoi phuc du lieu bi xoa.
+  requiredObjectiveId: obj.chapter.b_storage
+  targetPuzzleId: puzzle.b_storage
+  completesObjectiveId: obj.chapter.b_storage
+  revealsLoreId: lore.2012
+  triggerEndingId: 
+  successResponse: Archive mounted.
+  failureResponse: Archive denied.

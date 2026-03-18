@@ -20,10 +20,27 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 2d7c8b1f2abddbb4d9f68df052c71868, type: 2}
   - {fileID: 11400000, guid: 687100dc08f825842a335f4f2d1b7482, type: 2}
   - {fileID: 11400000, guid: d4ffcd31ecb678d43a89c506b0625afe, type: 2}
-  puzzles: []
-  terminalCommands: []
+  puzzles:
+  - {fileID: 11400000, guid: 6489a26e5dc26d349bfce407e8549408, type: 2}
+  - {fileID: 11400000, guid: 7ef08a2cda2baa0429f91de4eb2d8bd4, type: 2}
+  - {fileID: 11400000, guid: 9cfaa3042fdfa654686dcb7177e21dcb, type: 2}
+  - {fileID: 11400000, guid: a9a051f938e3e3a4c835c4a60822962d, type: 2}
+  - {fileID: 11400000, guid: d94ac72f283530042ae2b1fe04729a19, type: 2}
+  terminalCommands:
+  - {fileID: 11400000, guid: fddaf19c1c6f709489c2fed9b1fe06ae, type: 2}
+  - {fileID: 11400000, guid: 5f79b6185a816b24a937e275a9f2c2da, type: 2}
+  - {fileID: 11400000, guid: 02803d69db703314b9821d6748e53b34, type: 2}
+  - {fileID: 11400000, guid: 71947dc3eb3acb64e96373813e91528a, type: 2}
+  - {fileID: 11400000, guid: 7a2d706cebfb1124c9a1a198f508b4e0, type: 2}
+  - {fileID: 11400000, guid: b4dcbe9dc75d5134eb94f93f18208051, type: 2}
+  - {fileID: 11400000, guid: c35cfc4a97f7146488c4d1ef1214a83b, type: 2}
+  - {fileID: 11400000, guid: 51224c3f1b2a9524898d277c78199339, type: 2}
   encounters: []
-  loreEntries: []
+  loreEntries:
+  - {fileID: 11400000, guid: cf448e1a979f3334783e2473700f461b, type: 2}
+  - {fileID: 11400000, guid: c86f8c4a1aa9fef4f80f2bd47522dcba, type: 2}
+  - {fileID: 11400000, guid: c1bf6631743cd3c44a53fc33a8392d88, type: 2}
+  - {fileID: 11400000, guid: 53a0822ffd7674f4586b3d8163233a72, type: 2}
   endings:
   - {fileID: 11400000, guid: cb88931a34005e245a63a3e7ee33458a, type: 2}
   - {fileID: 11400000, guid: ba93515f5c789e042a5172f1e9078e88, type: 2}

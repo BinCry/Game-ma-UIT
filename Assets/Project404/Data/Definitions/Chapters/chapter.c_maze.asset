@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: chapter.c_maze
   m_EditorClassIdentifier: Project404.Runtime::Project404.Runtime.Data.ChapterDefinition
   definitionId: chapter.c_maze
-  chapterName: "M\xEA cung C"
-  synopsis: 
+  chapterName: Me Cung Toa C
+  synopsis: Nhung bai giang ve giai ma linh hon vang len tu cac phong trong.
   sceneName: C_Maze
   nextChapterId: chapter.e_floor13
   objectives:
-  - {fileID: 11400000, guid: 72595c1f24898c14ca8ccf350feb8867, type: 2}
+  - {fileID: 11400000, guid: e88f2f129ecdd1f4fab4184b3ef57f49, type: 2}
   checkpoints: []

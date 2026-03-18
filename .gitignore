@@ -9,6 +9,9 @@
 [Uu]serSettings/
 TestResults.xml
 unity-*.log
+build-automation.log
+Assets/Resources/
+Assets/Resources.meta
 
 # Crash / memory dumps
 sysinfo.txt

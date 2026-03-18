@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: chapter.central_library
   m_EditorClassIdentifier: Project404.Runtime::Project404.Runtime.Data.ChapterDefinition
   definitionId: chapter.central_library
-  chapterName: "Th\u01B0 vi\u1EC7n"
-  synopsis: 
+  chapterName: Thu Vien Central
+  synopsis: Cuon giay code co xua duoc giau sau cac ngan sach toi.
   sceneName: Central_Library
   nextChapterId: chapter.c_maze
   objectives:
-  - {fileID: 11400000, guid: e0c470bf63b459b4e9e576b5c4836e24, type: 2}
+  - {fileID: 11400000, guid: c67cfd3f0d914ba47bd3668da263896e, type: 2}
   checkpoints: []

@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: chapter.b_storage
   m_EditorClassIdentifier: Project404.Runtime::Project404.Runtime.Data.ChapterDefinition
   definitionId: chapter.b_storage
-  chapterName: "Kho t\xF2a B"
-  synopsis: 
+  chapterName: Kho Toa B
+  synopsis: Ban tim thay Soul_Link.exe trong dem chay deadline.
   sceneName: B_Storage
   nextChapterId: chapter.campus_exterior
   objectives:
-  - {fileID: 11400000, guid: 679f7580492e14a4682279292bb04325, type: 2}
+  - {fileID: 11400000, guid: 4dea1f26949656b4d94aceb396291bfb, type: 2}
   checkpoints: []

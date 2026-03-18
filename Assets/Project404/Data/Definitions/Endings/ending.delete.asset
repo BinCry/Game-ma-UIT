@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Project404.Runtime::Project404.Runtime.Data.EndingConditionDefinition
   definitionId: ending.delete
   title: Delete The Compiler
-  description: 
+  description: Ban xoa The Compiler va mat mot phan ky uc cua minh.
   resultSceneName: Ending_Good
-  requiredCompletedObjectiveIds: []
+  requiredCompletedObjectiveIds:
+  - obj.chapter.a_serverroom

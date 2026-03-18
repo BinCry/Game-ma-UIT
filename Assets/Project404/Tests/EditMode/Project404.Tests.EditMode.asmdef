@@ -2,7 +2,6 @@
   "name": "Project404.Tests.EditMode",
   "rootNamespace": "Project404.Tests",
   "references": [
-    "Project404.Gameplay",
     "Project404.Runtime",
     "Unity.InputSystem",
     "UnityEngine.TestRunner",

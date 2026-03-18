@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56aea81dad2dcae46b36be38f14d04cb, type: 3}
+  m_Name: puzzle.c_maze
+  m_EditorClassIdentifier: Project404.Runtime::Project404.Runtime.Data.PuzzleDefinition
+  definitionId: puzzle.c_maze
+  title: Lecture Trace
+  prompt: Truy vet log bi xoa trong cache bai giang.
+  acceptedCommandIds:
+  - cmd.grep
+  completionObjectiveId: obj.chapter.c_maze
+  successLoreId: lore.2012
+  successResponse: 'Ban tim thay comment an: DUNG DE COMPILER BIEN DICH LINH HON.'
+  failureResponse: Cache tan thanh noise.
+  failureMentalPenalty: 8
+  maxAttempts: 3
+  availableAtStart: 1

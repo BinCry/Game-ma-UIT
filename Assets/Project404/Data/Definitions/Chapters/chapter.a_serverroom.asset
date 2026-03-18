@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: chapter.a_serverroom
   m_EditorClassIdentifier: Project404.Runtime::Project404.Runtime.Data.ChapterDefinition
   definitionId: chapter.a_serverroom
-  chapterName: Server Room
-  synopsis: 
+  chapterName: Server Room Toa A
+  synopsis: Noi The Compiler cang giu linh hon cua nhung sinh vien xuat sac nhat.
   sceneName: A_ServerRoom
   nextChapterId: 
   objectives:
-  - {fileID: 11400000, guid: bc26e9ba49622604c840a73c480fad59, type: 2}
+  - {fileID: 11400000, guid: 1b11841e3c66f924a82b77bc5bddc9a1, type: 2}
   checkpoints: []

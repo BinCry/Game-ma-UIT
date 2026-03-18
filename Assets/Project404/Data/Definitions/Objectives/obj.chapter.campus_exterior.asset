@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 088ab05aba3691643b9fe2fa6d077b80, type: 3}
+  m_Name: obj.chapter.campus_exterior
+  m_EditorClassIdentifier: Project404.Runtime::Project404.Runtime.Data.ObjectiveDefinition
+  definitionId: obj.chapter.campus_exterior
+  title: Bang qua campus dem
+  description: Di den toa E truoc khi The Compiler khoa lai duong di.
+  optional: 0
+  hiddenUntilActivated: 0
+  autoActivate: 1

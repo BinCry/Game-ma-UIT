@@ -13,6 +13,7 @@ namespace Project404.Runtime.Data
         [SerializeField] private string targetPuzzleId;
         [SerializeField] private string completesObjectiveId;
         [SerializeField] private string revealsLoreId;
+        [SerializeField] private string triggerEndingId;
         [SerializeField] private string successResponse = "OK";
         [SerializeField] private string failureResponse = "Command failed.";
 
@@ -23,6 +24,7 @@ namespace Project404.Runtime.Data
         public string TargetPuzzleId => targetPuzzleId;
         public string CompletesObjectiveId => completesObjectiveId;
         public string RevealsLoreId => revealsLoreId;
+        public string TriggerEndingId => triggerEndingId;
         public string SuccessResponse => successResponse;
         public string FailureResponse => failureResponse;
     }

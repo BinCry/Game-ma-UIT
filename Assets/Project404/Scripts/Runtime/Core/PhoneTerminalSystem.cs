@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Project404.Runtime.Data;
 using UnityEngine;
@@ -12,8 +13,15 @@ namespace Project404.Runtime.Core
         [SerializeField] private LoreArchive loreArchive;
 
         private TerminalCommandProcessor processor;
+        private readonly List<string> history = new List<string>();
 
         public bool IsOpen { get; private set; }
+        public string CurrentContextLabel { get; private set; } = "SYSTEM";
+        public IReadOnlyList<string> History => history;
+
+        public event Action<bool> TerminalVisibilityChanged;
+        public event Action<string> ContextChanged;
+        public event Action<IReadOnlyList<string>> HistoryChanged;
 
         public void Initialize(
             GameDatabase database,
@@ -30,13 +38,59 @@ namespace Project404.Runtime.Core
 
         public void Toggle()
         {
-            IsOpen = !IsOpen;
+            if (IsOpen)
+            {
+                Close();
+            }
+            else
+            {
+                Open(CurrentContextLabel, null, false);
+            }
+        }
+
+        public void Open(string contextLabel, IEnumerable<string> introLines = null, bool clearHistory = false)
+        {
+            if (clearHistory)
+            {
+                history.Clear();
+            }
+
+            CurrentContextLabel = string.IsNullOrWhiteSpace(contextLabel) ? "SYSTEM" : contextLabel;
+            ContextChanged?.Invoke(CurrentContextLabel);
+
+            if (introLines != null)
+            {
+                foreach (var line in introLines)
+                {
+                    AppendHistory(line);
+                }
+            }
+
+            IsOpen = true;
+            TerminalVisibilityChanged?.Invoke(true);
+            HistoryChanged?.Invoke(history);
+        }
+
+        public void Close()
+        {
+            IsOpen = false;
+            TerminalVisibilityChanged?.Invoke(false);
         }
 
         public TerminalExecutionResult SubmitCommand(string rawInput)
         {
             processor ??= new TerminalCommandProcessor(gameDatabase.TerminalCommands);
-            return processor.Execute(rawInput, this);
+            AppendHistory($"> {rawInput}");
+            var result = processor.Execute(rawInput, this);
+            AppendHistory(result.output);
+            HistoryChanged?.Invoke(history);
+            return result;
+        }
+
+        public void ClearHistory()
+        {
+            history.Clear();
+            HistoryChanged?.Invoke(history);
         }
 
         public bool IsObjectiveCompleted(string objectiveId)
@@ -78,6 +132,19 @@ namespace Project404.Runtime.Core
         public void UnlockLore(string loreId)
         {
             loreArchive?.Unlock(loreId);
+        }
+
+        public void TriggerEnding(string endingId)
+        {
+            GameFlowManager.Instance?.TriggerEnding(endingId);
+        }
+
+        private void AppendHistory(string line)
+        {
+            if (!string.IsNullOrWhiteSpace(line))
+            {
+                history.Add(line);
+            }
         }
     }
 }

@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: chapter.e_main
   m_EditorClassIdentifier: Project404.Runtime::Project404.Runtime.Data.ChapterDefinition
   definitionId: chapter.e_main
-  chapterName: "T\xF2a E"
-  synopsis: 
+  chapterName: Toa E
+  synopsis: So 13 xuat hien tren bang thang may du toa nha chi co 12 tang.
   sceneName: E_Main
   nextChapterId: chapter.central_library
   objectives:
-  - {fileID: 11400000, guid: b5f8b827d40308641967bbc21fa92b03, type: 2}
+  - {fileID: 11400000, guid: 9bb00e1697d5b0e4a9a0aa399f00003b, type: 2}
   checkpoints: []

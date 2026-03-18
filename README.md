@@ -77,6 +77,7 @@
 - Mục tiêu build: `Windows x86_64`
 - Chạy các test `EditMode` và `PlayMode` trước khi build release
 - Build artifact nên đặt theo version hoặc branch để dễ truy vết
+- Chạy batch build: `Unity.exe -batchmode -nographics -projectPath "<path>" -executeMethod Project404.Editor.Project404BuildPipeline.BuildWindows64Batchmode`
 
 ## Internet references
 - UIT 360 tour: <https://tuyensinh.uit.edu.vn/uit-tour-360/>

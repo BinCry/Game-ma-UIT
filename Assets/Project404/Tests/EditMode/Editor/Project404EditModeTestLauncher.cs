@@ -18,6 +18,11 @@ namespace Project404.Tests.EditMode
             api.Execute(new ExecutionSettings(filter));
         }
 
+        public static void RunBatchmode()
+        {
+            Run();
+        }
+
         private sealed class ExitCallback : ICallbacks
         {
             public void RunStarted(ITestAdaptor testsToRun)

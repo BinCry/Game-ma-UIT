@@ -19,6 +19,8 @@ namespace Project404.Runtime.Gameplay
         public void Interact(GameObject interactor)
         {
             FindAnyObjectByType<MentalStateSystem>()?.Recover(recoveryAmount);
+            FindAnyObjectByType<EnemyDirector>()?.StandDownAll();
+            FindAnyObjectByType<AudioStateController>()?.SetState(AudioStateController.MixState.Calm);
         }
     }
 }

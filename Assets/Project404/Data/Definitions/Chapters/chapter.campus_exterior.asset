@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: chapter.campus_exterior
   m_EditorClassIdentifier: Project404.Runtime::Project404.Runtime.Data.ChapterDefinition
   definitionId: chapter.campus_exterior
-  chapterName: "Campus \u0111\xEAm"
-  synopsis: 
+  chapterName: Campus Dem
+  synopsis: Campus UIT mu suong, toa E goi ten ban giua nua dem.
   sceneName: Campus_Exterior
   nextChapterId: chapter.e_main
   objectives:
-  - {fileID: 11400000, guid: 4e087a8a34697ff4bbf18318f9ac4a06, type: 2}
+  - {fileID: 11400000, guid: 0c8158f3c48959d41bca0cb17bf3eec6, type: 2}
   checkpoints: []
