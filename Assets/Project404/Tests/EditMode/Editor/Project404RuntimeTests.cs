@@ -163,6 +163,51 @@ namespace Project404.Tests.EditMode
             Cleanup(command);
         }
 
+        [Test]
+        public void GameSettingsService_RefreshesAndClampsSettingsFromSaveData()
+        {
+            var host = new GameObject("GameSettingsService");
+            var saveService = host.AddComponent<CheckpointSaveService>();
+            var settingsService = host.AddComponent<GameSettingsService>();
+
+            var originalAudioVolume = AudioListener.volume;
+
+            try
+            {
+                saveService.CreateNewSave("chapter.b_storage");
+                saveService.CurrentData.settings = new SaveGameData.SettingsData
+                {
+                    masterVolume = 0.33f,
+                    musicVolume = 0.44f,
+                    sfxVolume = 0.55f,
+                    mouseSensitivity = 1.75f,
+                    subtitlesEnabled = false
+                };
+
+                settingsService.RefreshFromSaveData();
+
+                Assert.That(settingsService.CurrentSettings, Is.SameAs(saveService.CurrentData.settings));
+                Assert.That(settingsService.CurrentSettings.masterVolume, Is.EqualTo(0.33f).Within(0.0001f));
+                Assert.That(settingsService.CurrentSettings.mouseSensitivity, Is.EqualTo(1.75f).Within(0.0001f));
+                Assert.That(AudioListener.volume, Is.EqualTo(0.33f).Within(0.0001f));
+
+                settingsService.SetMasterVolume(1.4f, false);
+                settingsService.SetMouseSensitivity(0.1f, false);
+                settingsService.SetSubtitlesEnabled(true, false);
+
+                Assert.That(saveService.CurrentData.settings.masterVolume, Is.EqualTo(1f).Within(0.0001f));
+                Assert.That(saveService.CurrentData.settings.mouseSensitivity, Is.EqualTo(0.4f).Within(0.0001f));
+                Assert.That(saveService.CurrentData.settings.subtitlesEnabled, Is.True);
+                Assert.That(settingsService.GetLookSensitivityMultiplier(), Is.EqualTo(0.4f).Within(0.0001f));
+                Assert.That(AudioListener.volume, Is.EqualTo(1f).Within(0.0001f));
+            }
+            finally
+            {
+                AudioListener.volume = originalAudioVolume;
+                Cleanup(host);
+            }
+        }
+
         private static T CreateAsset<T>(Action<T> configure) where T : ScriptableObject
         {
             var asset = ScriptableObject.CreateInstance<T>();

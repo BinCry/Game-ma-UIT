@@ -84,6 +84,11 @@ namespace Project404.Runtime.Core
             var result = processor.Execute(rawInput, this);
             AppendHistory(result.output);
             HistoryChanged?.Invoke(history);
+            if (!string.IsNullOrWhiteSpace(result.commandId))
+            {
+                GameFlowManager.Instance?.SaveProgress();
+            }
+
             return result;
         }
 

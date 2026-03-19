@@ -20,6 +20,7 @@ namespace Project404.Runtime.Gameplay
         public void Interact(GameObject interactor)
         {
             FindAnyObjectByType<LoreArchive>()?.Unlock(loreId);
+            GameFlowManager.Instance?.SaveProgress();
             if (destroyAfterPickup)
             {
                 Destroy(gameObject);

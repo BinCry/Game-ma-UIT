@@ -3,6 +3,7 @@
   "rootNamespace": "Project404.Tests",
   "references": [
     "Project404.Runtime",
+    "Project404.Editor",
     "Unity.InputSystem",
     "UnityEngine.TestRunner",
     "UnityEditor.TestRunner"

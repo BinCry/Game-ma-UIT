@@ -119,7 +119,7 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &1353684705
+--- !u!1 &139641262
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -127,8 +127,231 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1353684707}
-  - component: {fileID: 1353684706}
+  - component: {fileID: 139641275}
+  - component: {fileID: 139641274}
+  - component: {fileID: 139641273}
+  - component: {fileID: 139641272}
+  - component: {fileID: 139641271}
+  - component: {fileID: 139641270}
+  - component: {fileID: 139641269}
+  - component: {fileID: 139641268}
+  - component: {fileID: 139641267}
+  - component: {fileID: 139641266}
+  - component: {fileID: 139641265}
+  - component: {fileID: 139641264}
+  - component: {fileID: 139641263}
+  m_Layer: 0
+  m_Name: Project404_Managers
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &139641263
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 139641262}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80591a99fcb8aa745ad9407d4caa24e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Project404.Runtime::Project404.Runtime.Core.GameFlowManager
+  gameDatabase: {fileID: 11400000, guid: 74927ad01ef12224b900bf01d3c5d370, type: 2}
+  startingChapter: {fileID: 11400000, guid: a9a74f69708a9bc4ba57c32f8e46bc22, type: 2}
+  loadSaveOnStart: 1
+  bootToMainMenu: 1
+  mainMenuSceneName: MainMenu
+  respawnStability: 65
+  sceneTransitionService: {fileID: 139641274}
+  checkpointSaveService: {fileID: 139641273}
+  gameSettingsService: {fileID: 139641272}
+  objectiveTracker: {fileID: 139641271}
+  puzzleSystem: {fileID: 139641270}
+  loreArchive: {fileID: 139641269}
+  mentalStateSystem: {fileID: 139641268}
+  glitchDirector: {fileID: 139641267}
+  audioStateController: {fileID: 139641266}
+  enemyDirector: {fileID: 139641265}
+  phoneTerminalSystem: {fileID: 139641264}
+--- !u!114 &139641264
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 139641262}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8c738f94d546d24697dde08a2efc299, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Project404.Runtime::Project404.Runtime.Core.PhoneTerminalSystem
+  gameDatabase: {fileID: 0}
+  objectiveTracker: {fileID: 0}
+  puzzleSystem: {fileID: 0}
+  loreArchive: {fileID: 0}
+--- !u!114 &139641265
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 139641262}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c639d23fed54a64d8b3a6ae462bddeb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Project404.Runtime::Project404.Runtime.Core.EnemyDirector
+--- !u!114 &139641266
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 139641262}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a870582b24b41d4ebdd9092568c8a99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Project404.Runtime::Project404.Runtime.Core.AudioStateController
+  calmSnapshot: {fileID: 0}
+  suspenseSnapshot: {fileID: 0}
+  chaseSnapshot: {fileID: 0}
+  transitionSeconds: 0.5
+--- !u!114 &139641267
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 139641262}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62d5f433630b965468a256656d97e967, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Project404.Runtime::Project404.Runtime.Core.GlitchDirector
+  mentalStateSystem: {fileID: 0}
+  glitchVolume: {fileID: 1161725885}
+  targetCamera: {fileID: 0}
+  minFieldOfView: 55
+  maxFieldOfView: 68
+  swayAmplitude: 0.15
+--- !u!114 &139641268
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 139641262}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40da9abc387f2e94ea2aca22e7ffb974, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Project404.Runtime::Project404.Runtime.Core.MentalStateSystem
+  maxStability: 100
+  recoveryPerSecond: 1.5
+--- !u!114 &139641269
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 139641262}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9abe7fa328287934cbc64413c9255ff7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Project404.Runtime::Project404.Runtime.Core.LoreArchive
+--- !u!114 &139641270
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 139641262}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1df988c9da4ef12489952578482c388c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Project404.Runtime::Project404.Runtime.Core.PuzzleSystem
+--- !u!114 &139641271
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 139641262}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d20a51629998c994ba69176b54e1cb74, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Project404.Runtime::Project404.Runtime.Core.ObjectiveTracker
+--- !u!114 &139641272
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 139641262}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8482ad806e40d064892c6123cdf7e1c5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Project404.Runtime::Project404.Runtime.Core.GameSettingsService
+  checkpointSaveService: {fileID: 139641273}
+--- !u!114 &139641273
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 139641262}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2003f2e1b47bafd4a9eaf09f383b8c06, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Project404.Runtime::Project404.Runtime.Core.CheckpointSaveService
+  saveFileName: project404_save.json
+--- !u!114 &139641274
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 139641262}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e995e01b79bf87b468345b208511c5da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Project404.Runtime::Project404.Runtime.Core.SceneTransitionService
+--- !u!4 &139641275
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 139641262}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1161725886}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1161725884
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1161725886}
+  - component: {fileID: 1161725885}
   m_Layer: 0
   m_Name: GlitchVolume
   m_TagString: Untagged
@@ -136,13 +359,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1353684706
+--- !u!114 &1161725885
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1353684705}
+  m_GameObject: {fileID: 1161725884}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
@@ -153,228 +376,23 @@ MonoBehaviour:
   blendDistance: 0
   weight: 1
   sharedProfile: {fileID: 11400000, guid: a2d81543c3546b741a062491fc48da3c, type: 2}
---- !u!4 &1353684707
+--- !u!4 &1161725886
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1353684705}
+  m_GameObject: {fileID: 1161725884}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1494888200}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1494888188
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1494888200}
-  - component: {fileID: 1494888199}
-  - component: {fileID: 1494888198}
-  - component: {fileID: 1494888197}
-  - component: {fileID: 1494888196}
-  - component: {fileID: 1494888195}
-  - component: {fileID: 1494888194}
-  - component: {fileID: 1494888193}
-  - component: {fileID: 1494888192}
-  - component: {fileID: 1494888191}
-  - component: {fileID: 1494888190}
-  - component: {fileID: 1494888189}
-  m_Layer: 0
-  m_Name: Project404_Managers
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1494888189
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1494888188}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 80591a99fcb8aa745ad9407d4caa24e3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Project404.Runtime::Project404.Runtime.Core.GameFlowManager
-  gameDatabase: {fileID: 11400000, guid: 74927ad01ef12224b900bf01d3c5d370, type: 2}
-  startingChapter: {fileID: 11400000, guid: a9a74f69708a9bc4ba57c32f8e46bc22, type: 2}
-  loadSaveOnStart: 1
-  sceneTransitionService: {fileID: 1494888199}
-  checkpointSaveService: {fileID: 1494888198}
-  objectiveTracker: {fileID: 1494888197}
-  puzzleSystem: {fileID: 1494888196}
-  loreArchive: {fileID: 1494888195}
-  mentalStateSystem: {fileID: 1494888194}
-  glitchDirector: {fileID: 1494888193}
-  audioStateController: {fileID: 1494888192}
-  enemyDirector: {fileID: 1494888191}
-  phoneTerminalSystem: {fileID: 1494888190}
---- !u!114 &1494888190
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1494888188}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f8c738f94d546d24697dde08a2efc299, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Project404.Runtime::Project404.Runtime.Core.PhoneTerminalSystem
-  gameDatabase: {fileID: 0}
-  objectiveTracker: {fileID: 0}
-  puzzleSystem: {fileID: 0}
-  loreArchive: {fileID: 0}
---- !u!114 &1494888191
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1494888188}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3c639d23fed54a64d8b3a6ae462bddeb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Project404.Runtime::Project404.Runtime.Core.EnemyDirector
---- !u!114 &1494888192
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1494888188}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3a870582b24b41d4ebdd9092568c8a99, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Project404.Runtime::Project404.Runtime.Core.AudioStateController
-  calmSnapshot: {fileID: 0}
-  suspenseSnapshot: {fileID: 0}
-  chaseSnapshot: {fileID: 0}
-  transitionSeconds: 0.5
---- !u!114 &1494888193
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1494888188}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 62d5f433630b965468a256656d97e967, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Project404.Runtime::Project404.Runtime.Core.GlitchDirector
-  mentalStateSystem: {fileID: 0}
-  glitchVolume: {fileID: 1353684706}
-  targetCamera: {fileID: 0}
-  minFieldOfView: 55
-  maxFieldOfView: 68
-  swayAmplitude: 0.15
---- !u!114 &1494888194
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1494888188}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 40da9abc387f2e94ea2aca22e7ffb974, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Project404.Runtime::Project404.Runtime.Core.MentalStateSystem
-  maxStability: 100
-  recoveryPerSecond: 1.5
---- !u!114 &1494888195
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1494888188}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9abe7fa328287934cbc64413c9255ff7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Project404.Runtime::Project404.Runtime.Core.LoreArchive
---- !u!114 &1494888196
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1494888188}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1df988c9da4ef12489952578482c388c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Project404.Runtime::Project404.Runtime.Core.PuzzleSystem
---- !u!114 &1494888197
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1494888188}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d20a51629998c994ba69176b54e1cb74, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Project404.Runtime::Project404.Runtime.Core.ObjectiveTracker
---- !u!114 &1494888198
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1494888188}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2003f2e1b47bafd4a9eaf09f383b8c06, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Project404.Runtime::Project404.Runtime.Core.CheckpointSaveService
-  saveFileName: project404_save.json
---- !u!114 &1494888199
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1494888188}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e995e01b79bf87b468345b208511c5da, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Project404.Runtime::Project404.Runtime.Core.SceneTransitionService
---- !u!4 &1494888200
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1494888188}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1353684707}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 139641275}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 1494888200}
+  - {fileID: 139641275}

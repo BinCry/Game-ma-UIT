@@ -21,6 +21,7 @@ namespace Project404.Runtime.Gameplay
             FindAnyObjectByType<MentalStateSystem>()?.Recover(recoveryAmount);
             FindAnyObjectByType<EnemyDirector>()?.StandDownAll();
             FindAnyObjectByType<AudioStateController>()?.SetState(AudioStateController.MixState.Calm);
+            GameFlowManager.Instance?.SaveProgress();
         }
     }
 }

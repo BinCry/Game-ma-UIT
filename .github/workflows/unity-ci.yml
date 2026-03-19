@@ -41,6 +41,14 @@ jobs:
           testMode: editmode
           artifactsPath: artifacts/editmode
 
+      - name: Upload EditMode artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Project404-EditMode
+          path: artifacts/editmode
+          if-no-files-found: error
+
   test-playmode:
     name: PlayMode Tests
     runs-on: ubuntu-latest
@@ -69,6 +77,33 @@ jobs:
           projectPath: .
           testMode: playmode
           artifactsPath: artifacts/playmode
+
+      - name: Collect PlayMode test results
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/playmode
+
+          result_source="$(find "$HOME" -path '*/DefaultCompany/Project404/TestResults.xml' -print -quit)"
+          if [ -z "$result_source" ] && [ -f "artifacts/playmode/TestResults.xml" ]; then
+            result_source="artifacts/playmode/TestResults.xml"
+          fi
+
+          if [ -z "$result_source" ] || [ ! -f "$result_source" ]; then
+            echo "Could not locate Unity PlayMode test results."
+            exit 1
+          fi
+
+          cp "$result_source" artifacts/playmode/TestResults.xml
+
+      - name: Upload PlayMode artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Project404-PlayMode
+          path: artifacts/playmode
+          if-no-files-found: error
 
   build-windows:
     name: Windows Build

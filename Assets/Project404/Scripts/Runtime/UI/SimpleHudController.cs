@@ -24,6 +24,8 @@ namespace Project404.Runtime.UI
                 mentalStateSystem = flow.GetComponent<MentalStateSystem>();
             }
 
+            interactionSystem ??= FindFirstObjectByType<Project404.Runtime.Interaction.InteractionSystem>();
+
             if (mentalStateSystem != null)
             {
                 mentalStateSystem.StabilityChanged += UpdateMental;

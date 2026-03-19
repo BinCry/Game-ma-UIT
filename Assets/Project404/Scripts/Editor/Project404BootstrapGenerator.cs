@@ -18,7 +18,7 @@ using UnityEngine.UI;
 
 namespace Project404.Editor
 {
-    public static class Project404BootstrapGenerator
+    public static partial class Project404BootstrapGenerator
     {
         private const string Root = "Assets/Project404";
         private const string Scenes = Root + "/Scenes";
@@ -31,25 +31,39 @@ namespace Project404.Editor
         private const string EndingDefinitions = Definitions + "/Endings";
         private const string Prefabs = Root + "/Prefabs/Characters";
         private const string Materials = Root + "/Art/Materials";
+        private const string Textures = Root + "/Art/Textures";
         private const string Profiles = Root + "/Lighting/Profiles";
+
+        private enum ProceduralTexturePattern
+        {
+            Solid,
+            Asphalt,
+            Concrete,
+            Grass,
+            Glass,
+            Roof,
+            Panel,
+            Accent
+        }
 
         [MenuItem("Project404/Generate Blockout")]
         public static void GenerateAll()
         {
             EnsureFolders();
+            Project404ModelAssetGenerator.GenerateModelAssets();
             var mats = CreateMaterials();
             var profile = CreateProfile();
-            var player = CreatePlayerPrefab(mats["UITBlue"], mats["Concrete"]);
+            var player = CreateDetailedPlayerPrefab(mats["UITBlue"], mats["Concrete"], mats["Accent"], mats["Glass"]);
             var database = CreateEnhancedDatabase();
             CreateBootstrapScene(database, profile);
             CreateMenuScene();
-            CreateCampusScene("B_Storage", player, mats, "chapter.campus_exterior", true);
-            CreateCampusScene("Campus_Exterior", player, mats, "chapter.e_main", false);
-            CreateHallScene("E_Main", player, mats, "chapter.central_library");
-            CreateHallScene("Central_Library", player, mats, "chapter.c_maze");
-            CreateHallScene("C_Maze", player, mats, "chapter.e_floor13");
-            CreateHallScene("E_Floor13", player, mats, "chapter.a_serverroom");
-            CreateFinalScene("A_ServerRoom", player, mats);
+            CreateDetailedCampusScene("B_Storage", player, mats, "chapter.campus_exterior", true);
+            CreateDetailedCampusScene("Campus_Exterior", player, mats, "chapter.e_main", false);
+            CreateDetailedHallScene("E_Main", player, mats, "chapter.central_library");
+            CreateDetailedHallScene("Central_Library", player, mats, "chapter.c_maze");
+            CreateDetailedHallScene("C_Maze", player, mats, "chapter.e_floor13");
+            CreateDetailedHallScene("E_Floor13", player, mats, "chapter.a_serverroom");
+            CreateDetailedFinalScene("A_ServerRoom", player, mats);
             CreateEndingScene("Ending_Good", new Color(0.08f, 0.28f, 0.16f));
             CreateEndingScene("Ending_Bad", new Color(0.28f, 0.08f, 0.12f));
             EditorBuildSettings.scenes = new[]
@@ -90,6 +104,7 @@ namespace Project404.Editor
             EnsureFolder(EndingDefinitions);
             EnsureFolder(Prefabs);
             EnsureFolder(Materials);
+            EnsureFolder(Textures);
             EnsureFolder(Profiles);
         }
 
@@ -97,10 +112,14 @@ namespace Project404.Editor
         {
             return new Dictionary<string, Material>
             {
-                { "Ground", CreateMaterial($"{Materials}/M_Ground.mat", new Color(0.07f, 0.08f, 0.1f)) },
-                { "Concrete", CreateMaterial($"{Materials}/M_Concrete.mat", new Color(0.22f, 0.24f, 0.28f)) },
-                { "UITBlue", CreateMaterial($"{Materials}/M_UITBlue.mat", new Color(0.08f, 0.34f, 0.74f)) },
-                { "Accent", CreateMaterial($"{Materials}/M_Accent.mat", new Color(0.18f, 0.55f, 0.9f)) }
+                { "Ground", CreateMaterial($"{Materials}/M_Ground.mat", $"{Textures}/T_Ground.asset", ProceduralTexturePattern.Asphalt, new Color(0.07f, 0.08f, 0.1f), new Color(0.12f, 0.13f, 0.16f), new Color(0.24f, 0.25f, 0.28f), new Vector2(6f, 6f), 0.26f) },
+                { "Concrete", CreateMaterial($"{Materials}/M_Concrete.mat", $"{Textures}/T_Concrete.asset", ProceduralTexturePattern.Concrete, new Color(0.22f, 0.24f, 0.28f), new Color(0.33f, 0.35f, 0.4f), new Color(0.14f, 0.16f, 0.18f), new Vector2(4f, 4f), 0.32f) },
+                { "UITBlue", CreateMaterial($"{Materials}/M_UITBlue.mat", $"{Textures}/T_UITBlue.asset", ProceduralTexturePattern.Panel, new Color(0.08f, 0.34f, 0.74f), new Color(0.1f, 0.42f, 0.82f), new Color(0.82f, 0.9f, 1f), new Vector2(2.5f, 2.5f), 0.42f, emissionColor: new Color(0.02f, 0.08f, 0.14f)) },
+                { "Accent", CreateMaterial($"{Materials}/M_Accent.mat", $"{Textures}/T_Accent.asset", ProceduralTexturePattern.Accent, new Color(0.18f, 0.55f, 0.9f), new Color(0.12f, 0.72f, 0.98f), new Color(0.85f, 0.98f, 1f), new Vector2(3f, 3f), 0.62f, emissionColor: new Color(0.09f, 0.24f, 0.32f)) },
+                { "Glass", CreateMaterial($"{Materials}/M_Glass.mat", $"{Textures}/T_Glass.asset", ProceduralTexturePattern.Glass, new Color(0.4f, 0.76f, 0.92f, 0.78f), new Color(0.16f, 0.28f, 0.42f, 0.54f), new Color(0.86f, 0.96f, 1f, 0.85f), new Vector2(2f, 2f), 0.88f, transparent: true, emissionColor: new Color(0.04f, 0.08f, 0.11f)) },
+                { "Roof", CreateMaterial($"{Materials}/M_Roof.mat", $"{Textures}/T_Roof.asset", ProceduralTexturePattern.Roof, new Color(0.67f, 0.32f, 0.16f), new Color(0.49f, 0.24f, 0.12f), new Color(0.84f, 0.44f, 0.24f), new Vector2(4f, 4f), 0.28f) },
+                { "Grass", CreateMaterial($"{Materials}/M_Grass.mat", $"{Textures}/T_Grass.asset", ProceduralTexturePattern.Grass, new Color(0.12f, 0.3f, 0.16f), new Color(0.18f, 0.42f, 0.2f), new Color(0.24f, 0.52f, 0.26f), new Vector2(8f, 8f), 0.12f) },
+                { "Trim", CreateMaterial($"{Materials}/M_Trim.mat", $"{Textures}/T_Trim.asset", ProceduralTexturePattern.Panel, new Color(0.82f, 0.86f, 0.9f), new Color(0.7f, 0.74f, 0.8f), new Color(0.95f, 0.97f, 1f), new Vector2(3f, 3f), 0.45f) }
             };
         }
 
@@ -265,6 +284,7 @@ namespace Project404.Editor
             var root = new GameObject("Project404_Managers");
             var transition = root.AddComponent<SceneTransitionService>();
             var save = root.AddComponent<CheckpointSaveService>();
+            var settings = root.AddComponent<GameSettingsService>();
             var objectives = root.AddComponent<ObjectiveTracker>();
             var puzzles = root.AddComponent<PuzzleSystem>();
             var lore = root.AddComponent<LoreArchive>();
@@ -284,6 +304,7 @@ namespace Project404.Editor
             SetRef(flow, "startingChapter", database.GetChapter("chapter.b_storage"));
             SetRef(flow, "sceneTransitionService", transition);
             SetRef(flow, "checkpointSaveService", save);
+            SetRef(flow, "gameSettingsService", settings);
             SetRef(flow, "objectiveTracker", objectives);
             SetRef(flow, "puzzleSystem", puzzles);
             SetRef(flow, "loreArchive", lore);
@@ -298,7 +319,57 @@ namespace Project404.Editor
         private static void CreateMenuScene()
         {
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-            new GameObject("MenuCamera", typeof(Camera), typeof(AudioListener));
+            RenderSettings.ambientLight = new Color(0.04f, 0.06f, 0.09f);
+
+            var cameraObject = new GameObject("MenuCamera", typeof(Camera), typeof(AudioListener));
+            var camera = cameraObject.GetComponent<Camera>();
+            camera.clearFlags = CameraClearFlags.SolidColor;
+            camera.backgroundColor = new Color(0.02f, 0.04f, 0.06f);
+            camera.fieldOfView = 58f;
+
+            var canvas = new GameObject("MainMenuCanvas", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+            var canvasComponent = canvas.GetComponent<Canvas>();
+            canvasComponent.renderMode = RenderMode.ScreenSpaceOverlay;
+            var scaler = canvas.GetComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1920f, 1080f);
+            scaler.matchWidthOrHeight = 0.5f;
+
+            CreatePanel(canvas.transform, "Backdrop", new Vector2(1920f, 1080f), Vector2.zero, new Color(0.01f, 0.03f, 0.05f, 0.95f));
+
+            var storyCard = CreatePanel(canvas.transform, "StoryCard", new Vector2(760f, 700f), new Vector2(-300f, 0f), new Color(0.05f, 0.08f, 0.12f, 0.94f));
+            CreateText(storyCard.transform, "Title", "PROJECT 404", 46, TextAnchor.UpperLeft, new Vector2(540f, 50f), new Vector2(-70f, -54f), new Color(0.86f, 0.96f, 1f), FontStyle.Bold);
+            CreateText(storyCard.transform, "Subtitle", "KY UC BI XOA", 24, TextAnchor.UpperLeft, new Vector2(380f, 30f), new Vector2(-148f, -102f), new Color(0.33f, 0.78f, 0.98f), FontStyle.Bold);
+            CreateText(storyCard.transform, "Synopsis", "Soul_Link.exe mo ra mot tang 13 khong ton tai.\nMot sinh vien UIT bi cuon vao dem chay deadline cuoi cung,\nnoi The Compiler dang bien dich ky uc va linh hon.", 22, TextAnchor.UpperLeft, new Vector2(620f, 160f), new Vector2(-70f, -184f), new Color(0.82f, 0.88f, 0.95f));
+            CreateText(storyCard.transform, "Hint", "New Game: bat dau tu kho cu toa B\nContinue: tai diem checkpoint cuoi\nSettings duoc luu cung save data", 18, TextAnchor.UpperLeft, new Vector2(540f, 110f), new Vector2(-70f, -356f), new Color(0.62f, 0.74f, 0.84f));
+
+            var actionCard = CreatePanel(canvas.transform, "ActionCard", new Vector2(560f, 700f), new Vector2(430f, 0f), new Color(0.06f, 0.1f, 0.16f, 0.95f));
+            var newGameButton = CreateButton(actionCard.transform, "NewGameButton", "New Game", new Vector2(300f, 54f), new Vector2(0f, 220f), new Color(0.12f, 0.38f, 0.78f, 0.98f));
+            var continueButton = CreateButton(actionCard.transform, "ContinueButton", "Continue", new Vector2(300f, 54f), new Vector2(0f, 150f), new Color(0.09f, 0.27f, 0.5f, 0.98f));
+            var quitButton = CreateButton(actionCard.transform, "QuitButton", "Quit", new Vector2(300f, 54f), new Vector2(0f, 80f), new Color(0.24f, 0.1f, 0.12f, 0.98f));
+
+            CreateText(actionCard.transform, "SettingsTitle", "Settings", 28, TextAnchor.UpperLeft, new Vector2(220f, 32f), new Vector2(-126f, -40f), new Color(0.86f, 0.96f, 1f), FontStyle.Bold);
+            CreateText(actionCard.transform, "MasterLabel", "Master Volume", 18, TextAnchor.MiddleLeft, new Vector2(220f, 24f), new Vector2(-94f, -130f), new Color(0.78f, 0.86f, 0.94f));
+            var masterSlider = CreateSlider(actionCard.transform, "MasterSlider", new Vector2(300f, 24f), new Vector2(0f, -130f));
+            CreateText(actionCard.transform, "MouseLabel", "Mouse Sensitivity", 18, TextAnchor.MiddleLeft, new Vector2(220f, 24f), new Vector2(-72f, -190f), new Color(0.78f, 0.86f, 0.94f));
+            var mouseSlider = CreateSlider(actionCard.transform, "MouseSlider", new Vector2(300f, 24f), new Vector2(0f, -190f));
+            var subtitlesToggle = CreateToggle(actionCard.transform, "SubtitlesToggle", "Enable subtitles", new Vector2(300f, 30f), new Vector2(0f, -250f));
+            var statusLabel = CreateText(actionCard.transform, "StatusLabel", "Signal link ready.", 16, TextAnchor.MiddleCenter, new Vector2(380f, 44f), new Vector2(0f, -320f), new Color(0.66f, 0.78f, 0.88f));
+
+            var controller = canvas.AddComponent<MainMenuController>();
+            SetRef(controller, "newGameButton", newGameButton);
+            SetRef(controller, "continueButton", continueButton);
+            SetRef(controller, "quitButton", quitButton);
+            SetRef(controller, "masterVolumeSlider", masterSlider);
+            SetRef(controller, "mouseSensitivitySlider", mouseSlider);
+            SetRef(controller, "subtitlesToggle", subtitlesToggle);
+            SetRef(controller, "statusLabel", statusLabel);
+
+            if (Object.FindFirstObjectByType<EventSystem>() == null)
+            {
+                new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
+            }
+
             EditorSceneManager.SaveScene(scene, $"{Scenes}/MainMenu.unity");
         }
 
@@ -434,7 +505,37 @@ namespace Project404.Editor
         {
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             RenderSettings.ambientLight = color;
-            new GameObject("EndingCamera", typeof(Camera), typeof(AudioListener));
+            var cameraObject = new GameObject("EndingCamera", typeof(Camera), typeof(AudioListener));
+            var camera = cameraObject.GetComponent<Camera>();
+            camera.clearFlags = CameraClearFlags.SolidColor;
+            camera.backgroundColor = color * 0.8f;
+
+            var canvas = new GameObject("EndingCanvas", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+            var canvasComponent = canvas.GetComponent<Canvas>();
+            canvasComponent.renderMode = RenderMode.ScreenSpaceOverlay;
+            var scaler = canvas.GetComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1920f, 1080f);
+            scaler.matchWidthOrHeight = 0.5f;
+
+            CreatePanel(canvas.transform, "EndingBackdrop", new Vector2(1920f, 1080f), Vector2.zero, new Color(color.r, color.g, color.b, 0.9f));
+            var card = CreatePanel(canvas.transform, "EndingCard", new Vector2(700f, 420f), Vector2.zero, new Color(0.04f, 0.06f, 0.1f, 0.92f));
+            var title = sceneName == "Ending_Good" ? "ENDING :: DELETE" : "ENDING :: MERGE";
+            var body = sceneName == "Ending_Good"
+                ? "Ban xoa The Compiler khoi server goc.\nCampus tro lai im lang, nhung mot phan ky uc cua ban da bien mat."
+                : "Ban hop nhat voi The Compiler de giu lai du lieu.\nTang 13 tiep tuc ton tai, va ten ban duoc bien dich vao no.";
+            CreateText(card.transform, "EndingTitle", title, 34, TextAnchor.UpperCenter, new Vector2(500f, 40f), new Vector2(0f, -56f), new Color(0.88f, 0.96f, 1f), FontStyle.Bold, new Vector2(0.5f, 1f));
+            CreateText(card.transform, "EndingBody", body, 22, TextAnchor.MiddleCenter, new Vector2(560f, 140f), new Vector2(0f, -164f), new Color(0.82f, 0.88f, 0.94f), FontStyle.Normal, new Vector2(0.5f, 1f));
+            var returnButton = CreateButton(card.transform, "ReturnButton", "Return To Menu", new Vector2(280f, 52f), new Vector2(0f, 118f), new Color(0.1f, 0.3f, 0.6f, 0.96f));
+
+            var controller = canvas.AddComponent<MainMenuController>();
+            SetRef(controller, "returnToMenuButton", returnButton);
+
+            if (Object.FindFirstObjectByType<EventSystem>() == null)
+            {
+                new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
+            }
+
             EditorSceneManager.SaveScene(scene, $"{Scenes}/{sceneName}.unity");
         }
 
@@ -499,6 +600,35 @@ namespace Project404.Editor
             SetRef(terminalUi, "historyLabel", historyText);
             SetRef(terminalUi, "inputField", inputField);
             SetRef(terminalUi, "hintLabel", hintLabel);
+
+            var pauseOverlay = CreatePanel(canvas.transform, "PauseOverlay", new Vector2(1920f, 1080f), Vector2.zero, new Color(0.01f, 0.03f, 0.06f, 0.78f));
+            var pauseGroup = pauseOverlay.AddComponent<CanvasGroup>();
+            pauseGroup.alpha = 0f;
+            pauseGroup.interactable = false;
+            pauseGroup.blocksRaycasts = false;
+
+            var pauseCard = CreatePanel(pauseOverlay.transform, "PauseCard", new Vector2(820f, 560f), Vector2.zero, new Color(0.05f, 0.08f, 0.12f, 0.95f));
+            CreateText(pauseCard.transform, "PauseTitle", "PAUSED", 34, TextAnchor.UpperCenter, new Vector2(320f, 40f), new Vector2(0f, -52f), new Color(0.86f, 0.96f, 1f), FontStyle.Bold, new Vector2(0.5f, 1f));
+            var pauseStatus = CreateText(pauseCard.transform, "PauseStatus", "Paused. Adjust settings or save your progress.", 18, TextAnchor.MiddleCenter, new Vector2(520f, 48f), new Vector2(0f, -112f), new Color(0.72f, 0.82f, 0.9f), FontStyle.Normal, new Vector2(0.5f, 1f));
+            var resumeButton = CreateButton(pauseCard.transform, "ResumeButton", "Resume", new Vector2(240f, 48f), new Vector2(0f, 160f), new Color(0.1f, 0.34f, 0.68f, 0.96f));
+            var saveButton = CreateButton(pauseCard.transform, "SaveButton", "Save And Resume", new Vector2(240f, 48f), new Vector2(0f, 218f), new Color(0.12f, 0.44f, 0.56f, 0.96f));
+            var menuButton = CreateButton(pauseCard.transform, "MenuButton", "Return To Menu", new Vector2(240f, 48f), new Vector2(0f, 276f), new Color(0.22f, 0.16f, 0.2f, 0.96f));
+
+            CreateText(pauseCard.transform, "PauseMasterLabel", "Master Volume", 18, TextAnchor.MiddleLeft, new Vector2(220f, 24f), new Vector2(-124f, -214f), new Color(0.78f, 0.86f, 0.94f));
+            var pauseMasterSlider = CreateSlider(pauseCard.transform, "PauseMasterSlider", new Vector2(320f, 24f), new Vector2(56f, -214f));
+            CreateText(pauseCard.transform, "PauseMouseLabel", "Mouse Sensitivity", 18, TextAnchor.MiddleLeft, new Vector2(220f, 24f), new Vector2(-102f, -274f), new Color(0.78f, 0.86f, 0.94f));
+            var pauseMouseSlider = CreateSlider(pauseCard.transform, "PauseMouseSlider", new Vector2(320f, 24f), new Vector2(56f, -274f));
+            var subtitlesToggle = CreateToggle(pauseCard.transform, "PauseSubtitlesToggle", "Enable subtitles", new Vector2(320f, 30f), new Vector2(0f, -334f));
+
+            var pauseMenu = pauseOverlay.AddComponent<PauseMenuController>();
+            SetRef(pauseMenu, "rootGroup", pauseGroup);
+            SetRef(pauseMenu, "resumeButton", resumeButton);
+            SetRef(pauseMenu, "saveButton", saveButton);
+            SetRef(pauseMenu, "menuButton", menuButton);
+            SetRef(pauseMenu, "masterVolumeSlider", pauseMasterSlider);
+            SetRef(pauseMenu, "mouseSensitivitySlider", pauseMouseSlider);
+            SetRef(pauseMenu, "subtitlesToggle", subtitlesToggle);
+            SetRef(pauseMenu, "statusLabel", pauseStatus);
 
             if (Object.FindFirstObjectByType<EventSystem>() == null)
             {
@@ -584,6 +714,62 @@ namespace Project404.Editor
             inputField.lineType = InputField.LineType.SingleLine;
             inputField.characterLimit = 64;
             return inputField;
+        }
+
+        private static Button CreateButton(Transform parent, string name, string label, Vector2 size, Vector2 anchoredPosition, Color color)
+        {
+            var root = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(Button));
+            root.transform.SetParent(parent, false);
+            var rect = root.GetComponent<RectTransform>();
+            rect.anchorMin = new Vector2(0.5f, 0.5f);
+            rect.anchorMax = new Vector2(0.5f, 0.5f);
+            rect.anchoredPosition = anchoredPosition;
+            rect.sizeDelta = size;
+
+            var image = root.GetComponent<Image>();
+            image.color = color;
+
+            CreateText(root.transform, "Label", label, 20, TextAnchor.MiddleCenter, size, Vector2.zero, Color.white, FontStyle.Bold, new Vector2(0.5f, 0.5f));
+            return root.GetComponent<Button>();
+        }
+
+        private static Toggle CreateToggle(Transform parent, string name, string label, Vector2 size, Vector2 anchoredPosition)
+        {
+            var root = new GameObject(name, typeof(RectTransform), typeof(Toggle));
+            root.transform.SetParent(parent, false);
+            var rect = root.GetComponent<RectTransform>();
+            rect.anchorMin = new Vector2(0.5f, 0.5f);
+            rect.anchorMax = new Vector2(0.5f, 0.5f);
+            rect.anchoredPosition = anchoredPosition;
+            rect.sizeDelta = size;
+
+            var background = new GameObject("Background", typeof(RectTransform), typeof(Image));
+            background.transform.SetParent(root.transform, false);
+            var backgroundRect = background.GetComponent<RectTransform>();
+            backgroundRect.anchorMin = new Vector2(0f, 0.5f);
+            backgroundRect.anchorMax = new Vector2(0f, 0.5f);
+            backgroundRect.anchoredPosition = new Vector2(14f, 0f);
+            backgroundRect.sizeDelta = new Vector2(22f, 22f);
+            var backgroundImage = background.GetComponent<Image>();
+            backgroundImage.color = new Color(0.1f, 0.15f, 0.22f, 0.96f);
+
+            var checkmark = new GameObject("Checkmark", typeof(RectTransform), typeof(Image));
+            checkmark.transform.SetParent(background.transform, false);
+            var checkRect = checkmark.GetComponent<RectTransform>();
+            checkRect.anchorMin = new Vector2(0.5f, 0.5f);
+            checkRect.anchorMax = new Vector2(0.5f, 0.5f);
+            checkRect.anchoredPosition = Vector2.zero;
+            checkRect.sizeDelta = new Vector2(14f, 14f);
+            var checkImage = checkmark.GetComponent<Image>();
+            checkImage.color = new Color(0.26f, 0.84f, 0.98f, 0.96f);
+
+            CreateText(root.transform, "Label", label, 18, TextAnchor.MiddleLeft, new Vector2(size.x - 44f, size.y), new Vector2(26f, 0f), new Color(0.82f, 0.9f, 0.96f), FontStyle.Normal, new Vector2(0.5f, 0.5f));
+
+            var toggle = root.GetComponent<Toggle>();
+            toggle.targetGraphic = backgroundImage;
+            toggle.graphic = checkImage;
+            toggle.isOn = true;
+            return toggle;
         }
 
         private static void CreatePortal(string targetChapterId, Vector3 position, string prompt, string requiredObjectiveId = "")
@@ -764,7 +950,18 @@ namespace Project404.Editor
             return asset;
         }
 
-        private static Material CreateMaterial(string path, Color color)
+        private static Material CreateMaterial(
+            string path,
+            string texturePath,
+            ProceduralTexturePattern pattern,
+            Color primaryColor,
+            Color secondaryColor,
+            Color accentColor,
+            Vector2 tiling,
+            float smoothness,
+            float metallic = 0f,
+            bool transparent = false,
+            Color? emissionColor = null)
         {
             var material = AssetDatabase.LoadAssetAtPath<Material>(path);
             if (material == null)
@@ -773,9 +970,105 @@ namespace Project404.Editor
                 AssetDatabase.CreateAsset(material, path);
             }
 
-            material.SetColor("_BaseColor", color);
+            var texture = CreatePatternTexture(texturePath, pattern, primaryColor, secondaryColor, accentColor);
+            material.SetColor("_BaseColor", primaryColor);
+            material.SetTexture("_BaseMap", texture);
+            material.SetTextureScale("_BaseMap", tiling);
+            material.SetFloat("_Smoothness", smoothness);
+            material.SetFloat("_Metallic", metallic);
+            ConfigureMaterialSurface(material, transparent, emissionColor);
             EditorUtility.SetDirty(material);
             return material;
+        }
+
+        private static Texture2D CreatePatternTexture(string path, ProceduralTexturePattern pattern, Color primaryColor, Color secondaryColor, Color accentColor)
+        {
+            var texture = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+            if (texture == null)
+            {
+                texture = new Texture2D(128, 128, TextureFormat.RGBA32, false)
+                {
+                    name = System.IO.Path.GetFileNameWithoutExtension(path),
+                    wrapMode = TextureWrapMode.Repeat,
+                    filterMode = FilterMode.Bilinear
+                };
+                AssetDatabase.CreateAsset(texture, path);
+            }
+
+            var width = texture.width;
+            var height = texture.height;
+            var pixels = new Color[width * height];
+            for (var y = 0; y < height; y++)
+            {
+                for (var x = 0; x < width; x++)
+                {
+                    var u = x / (float)(width - 1);
+                    var v = y / (float)(height - 1);
+                    pixels[y * width + x] = SamplePattern(pattern, u, v, primaryColor, secondaryColor, accentColor);
+                }
+            }
+
+            texture.SetPixels(pixels);
+            texture.Apply(false, false);
+            EditorUtility.SetDirty(texture);
+            return texture;
+        }
+
+        private static Color SamplePattern(ProceduralTexturePattern pattern, float u, float v, Color primaryColor, Color secondaryColor, Color accentColor)
+        {
+            var grainA = Mathf.PerlinNoise(u * 7.3f + 0.13f, v * 7.9f + 0.37f);
+            var grainB = Mathf.PerlinNoise(u * 15.4f + 1.1f, v * 15.1f + 2.3f);
+            var grime = Mathf.PerlinNoise(u * 2.4f + 4.8f, v * 9.2f + 1.7f);
+            var stripe = Mathf.Abs(Mathf.Sin((u + v * 0.15f) * Mathf.PI * 10f));
+            var panel = Mathf.Abs(Mathf.Sin(u * Mathf.PI * 6f));
+
+            switch (pattern)
+            {
+                case ProceduralTexturePattern.Asphalt:
+                    return Color.Lerp(primaryColor, secondaryColor, grainA * 0.45f + grainB * 0.15f);
+                case ProceduralTexturePattern.Concrete:
+                    return Color.Lerp(primaryColor, secondaryColor, grainA * 0.4f + grime * 0.2f);
+                case ProceduralTexturePattern.Grass:
+                    return Color.Lerp(primaryColor, secondaryColor, grainA * 0.55f + stripe * 0.1f);
+                case ProceduralTexturePattern.Glass:
+                    return Color.Lerp(primaryColor, accentColor, panel * 0.28f + (1f - v) * 0.18f);
+                case ProceduralTexturePattern.Roof:
+                    return Color.Lerp(primaryColor, secondaryColor, stripe * 0.45f + grainB * 0.1f);
+                case ProceduralTexturePattern.Panel:
+                    return Color.Lerp(primaryColor, secondaryColor, panel * 0.3f + grainB * 0.08f);
+                case ProceduralTexturePattern.Accent:
+                    return Color.Lerp(primaryColor, accentColor, stripe * 0.55f + grainA * 0.12f);
+                default:
+                    return primaryColor;
+            }
+        }
+
+        private static void ConfigureMaterialSurface(Material material, bool transparent, Color? emissionColor)
+        {
+            material.SetFloat("_Surface", transparent ? 1f : 0f);
+            material.SetFloat("_Blend", 0f);
+            material.SetFloat("_AlphaClip", 0f);
+            material.SetOverrideTag("RenderType", transparent ? "Transparent" : "Opaque");
+            material.renderQueue = transparent ? (int)UnityEngine.Rendering.RenderQueue.Transparent : -1;
+            if (transparent)
+            {
+                material.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+            }
+            else
+            {
+                material.DisableKeyword("_SURFACE_TYPE_TRANSPARENT");
+            }
+
+            if (emissionColor.HasValue)
+            {
+                material.EnableKeyword("_EMISSION");
+                material.SetColor("_EmissionColor", emissionColor.Value);
+            }
+            else
+            {
+                material.DisableKeyword("_EMISSION");
+                material.SetColor("_EmissionColor", Color.black);
+            }
         }
 
         private static T LoadOrCreate<T>(string path) where T : ScriptableObject

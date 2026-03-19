@@ -2,8 +2,10 @@
   "name": "Project404.Tests.PlayMode",
   "rootNamespace": "Project404.Tests",
   "references": [
-    "Project404.Runtime",
-    "UnityEngine.TestRunner"
+    "Project404.Runtime"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],

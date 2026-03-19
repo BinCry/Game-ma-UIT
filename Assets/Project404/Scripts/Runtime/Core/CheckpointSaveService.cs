@@ -11,7 +11,15 @@ namespace Project404.Runtime.Core
 
         private SaveGameData currentData;
 
-        public SaveGameData CurrentData => currentData ??= new SaveGameData();
+        public SaveGameData CurrentData
+        {
+            get
+            {
+                currentData ??= new SaveGameData();
+                currentData.settings ??= new SaveGameData.SettingsData();
+                return currentData;
+            }
+        }
         public string SaveFilePath => Path.Combine(Application.persistentDataPath, saveFileName);
 
         public void CreateNewSave(string chapterId)
@@ -33,6 +41,11 @@ namespace Project404.Runtime.Core
         public SaveGameData LoadOrNull()
         {
             currentData = SaveFileSerializer.ReadFromFile(SaveFilePath);
+            if (currentData != null)
+            {
+                currentData.settings ??= new SaveGameData.SettingsData();
+            }
+
             return currentData;
         }
 

@@ -55,6 +55,11 @@ namespace Project404.Runtime.UI
                 return;
             }
 
+            if (GameFlowManager.Instance != null && GameFlowManager.Instance.IsPaused)
+            {
+                return;
+            }
+
             if (EventSystem.current != null && EventSystem.current.currentSelectedGameObject != inputField.gameObject)
             {
                 EventSystem.current.SetSelectedGameObject(inputField.gameObject);

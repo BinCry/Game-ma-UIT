@@ -32,6 +32,7 @@ namespace Project404.Runtime.Player
         private InputAction interactAction;
         private float verticalVelocity;
         private float pitch;
+        private GameSettingsService settingsService;
 
         public Camera PlayerCamera => playerCamera;
 
@@ -41,6 +42,7 @@ namespace Project404.Runtime.Player
             playerCamera ??= GetComponentInChildren<Camera>();
             interactionSystem ??= GetComponent<InteractionSystem>();
             phoneTerminalSystem ??= FindAnyObjectByType<PhoneTerminalSystem>();
+            settingsService = GameFlowManager.Instance == null ? null : GameFlowManager.Instance.GetComponent<GameSettingsService>();
 
             if (inputActions != null)
             {
@@ -66,9 +68,13 @@ namespace Project404.Runtime.Player
 
         private void Update()
         {
-            if (phoneTerminalSystem != null)
+            var isPaused = GameFlowManager.Instance != null && GameFlowManager.Instance.IsPaused;
+            var terminalOpen = phoneTerminalSystem != null && phoneTerminalSystem.IsOpen;
+            LockCursor(!terminalOpen && !isPaused);
+
+            if (isPaused)
             {
-                LockCursor(!phoneTerminalSystem.IsOpen);
+                return;
             }
 
             HandleLook();
@@ -99,7 +105,8 @@ namespace Project404.Runtime.Player
                 return;
             }
 
-            var look = lookAction.ReadValue<Vector2>() * lookSensitivity;
+            settingsService ??= GameFlowManager.Instance == null ? null : GameFlowManager.Instance.GetComponent<GameSettingsService>();
+            var look = lookAction.ReadValue<Vector2>() * lookSensitivity * (settingsService == null ? 1f : settingsService.GetLookSensitivityMultiplier());
             pitch = Mathf.Clamp(pitch - look.y, -80f, 80f);
             transform.Rotate(Vector3.up, look.x);
             playerCamera.transform.localRotation = Quaternion.Euler(pitch, 0f, 0f);

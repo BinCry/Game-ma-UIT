@@ -10,19 +10,19 @@ namespace Project404.Runtime.Core
     {
         public event Action<string> SceneLoaded;
 
-        public void LoadScene(string sceneName, string spawnPointId = "Default")
+        public void LoadScene(string sceneName, string spawnPointId = "Default", bool forceReload = false)
         {
-            StartCoroutine(LoadSceneRoutine(sceneName, spawnPointId));
+            StartCoroutine(LoadSceneRoutine(sceneName, spawnPointId, forceReload));
         }
 
-        private IEnumerator LoadSceneRoutine(string sceneName, string spawnPointId)
+        private IEnumerator LoadSceneRoutine(string sceneName, string spawnPointId, bool forceReload)
         {
             if (string.IsNullOrWhiteSpace(sceneName))
             {
                 yield break;
             }
 
-            if (SceneManager.GetActiveScene().name != sceneName)
+            if (forceReload || SceneManager.GetActiveScene().name != sceneName)
             {
                 var asyncOp = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Single);
                 while (!asyncOp.isDone)

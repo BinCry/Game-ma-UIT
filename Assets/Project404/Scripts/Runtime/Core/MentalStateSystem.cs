@@ -9,8 +9,11 @@ namespace Project404.Runtime.Core
         [SerializeField] private float recoveryPerSecond = 1.5f;
 
         public event Action<float> StabilityChanged;
+        public event Action StabilityDepleted;
 
         public float CurrentStability { get; private set; } = 100f;
+
+        private bool collapseRaised;
 
         private void Update()
         {
@@ -23,6 +26,7 @@ namespace Project404.Runtime.Core
         public void Restore(float value)
         {
             CurrentStability = Mathf.Clamp(value, 0f, maxStability);
+            collapseRaised = CurrentStability <= 0f;
             StabilityChanged?.Invoke(CurrentStability);
         }
 
@@ -35,6 +39,12 @@ namespace Project404.Runtime.Core
 
             CurrentStability = Mathf.Clamp(CurrentStability - amount, 0f, maxStability);
             StabilityChanged?.Invoke(CurrentStability);
+
+            if (CurrentStability <= 0f && !collapseRaised)
+            {
+                collapseRaised = true;
+                StabilityDepleted?.Invoke();
+            }
         }
 
         public void Recover(float amount)
@@ -48,6 +58,11 @@ namespace Project404.Runtime.Core
             CurrentStability = Mathf.Clamp(CurrentStability + amount, 0f, maxStability);
             if (!Mathf.Approximately(previous, CurrentStability))
             {
+                if (CurrentStability > 0f)
+                {
+                    collapseRaised = false;
+                }
+
                 StabilityChanged?.Invoke(CurrentStability);
             }
         }

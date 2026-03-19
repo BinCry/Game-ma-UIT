@@ -38,6 +38,7 @@ namespace Project404.Runtime.Gameplay
                 tracker.ActivateObjective(objectiveId);
             }
 
+            GameFlowManager.Instance?.SaveProgress();
             hasTriggered = true;
         }
     }

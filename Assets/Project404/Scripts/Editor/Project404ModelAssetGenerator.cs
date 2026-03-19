@@ -18,6 +18,11 @@ namespace Project404.Editor
             CreatePrimitiveMeshAsset(PrimitiveType.Capsule, $"{ModelFolder}/UIT_StudentSilhouette.asset", "UIT_StudentSilhouette");
             CreatePrimitiveMeshAsset(PrimitiveType.Sphere, $"{ModelFolder}/UIT_GlitchOrb.asset", "UIT_GlitchOrb");
             CreatePrimitiveMeshAsset(PrimitiveType.Cube, $"{ModelFolder}/UIT_TerminalConsole.asset", "UIT_TerminalConsole");
+            CreatePrimitiveMeshAsset(PrimitiveType.Cube, $"{ModelFolder}/UIT_WindowPanel.asset", "UIT_WindowPanel");
+            CreatePrimitiveMeshAsset(PrimitiveType.Cube, $"{ModelFolder}/UIT_Bench.asset", "UIT_Bench");
+            CreatePrimitiveMeshAsset(PrimitiveType.Cube, $"{ModelFolder}/UIT_ServerRack.asset", "UIT_ServerRack");
+            CreatePrimitiveMeshAsset(PrimitiveType.Sphere, $"{ModelFolder}/UIT_TreeCanopy.asset", "UIT_TreeCanopy");
+            CreatePrimitiveMeshAsset(PrimitiveType.Cylinder, $"{ModelFolder}/UIT_LampPost.asset", "UIT_LampPost");
 
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
@@ -35,7 +40,7 @@ namespace Project404.Editor
             var existing = AssetDatabase.LoadAssetAtPath<Mesh>(assetPath);
             if (existing != null)
             {
-                return;
+                AssetDatabase.DeleteAsset(assetPath);
             }
 
             var temp = GameObject.CreatePrimitive(primitiveType);
