@@ -46,12 +46,14 @@ Trong Unity menu `Project404` hiện có:
 - `Project404/Generate Blockout` - sinh scene, prefab, data definitions và build settings.
 - `Project404/Generate Model Assets` - sinh asset model blockout trong `Assets/Project404/Art/Models`.
 - `Project404/Validate/Gameplay Scenes` - kiểm tra contract của scene gameplay chính.
+- `Project404/Validate/Batch Verification` - chạy bộ kiểm tra scene/props/contract tổng hợp không phụ thuộc Unity Test Runner.
 - `Project404/Build/Windows x64` - build Windows standalone.
 
 Batchmode tương ứng:
 - `Project404.Editor.Project404BootstrapGenerator.GenerateAllBatchmode`
 - `Project404.Editor.Project404ModelAssetGenerator.GenerateModelAssetsBatchmode`
 - `Project404.Editor.Project404SceneValidator.ValidateGameplayScenesBatchmode`
+- `Project404.Editor.Project404BatchVerification.VerifyBatchmode`
 - `Project404.Editor.Project404BuildPipeline.BuildWindows64Batchmode`
 
 ## Build Windows
@@ -83,4 +85,3 @@ Batchmode tương ứng:
 - UIT 360 tour: https://tuyensinh.uit.edu.vn/uit-tour-360/
 - Sơ đồ tổng thể UIT: https://banqlcs.uit.edu.vn/so-do-tong-cac-toa-nha-truong-dai-hoc-cong-nghe-thong-tin
 - Tài liệu tham chiếu nội bộ cho blockout 3D nhà A và danh sách phòng
-

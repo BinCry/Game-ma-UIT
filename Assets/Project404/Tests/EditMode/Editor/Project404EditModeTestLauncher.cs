@@ -14,33 +14,13 @@ namespace Project404.Tests.EditMode
                 testMode = TestMode.EditMode
             };
 
-            api.RegisterCallbacks(new ExitCallback());
+            api.RegisterCallbacks(new Project404.Tests.Editor.Project404BatchTestRunCallbacks("EditMode"));
             api.Execute(new ExecutionSettings(filter));
         }
 
         public static void RunBatchmode()
         {
             Run();
-        }
-
-        private sealed class ExitCallback : ICallbacks
-        {
-            public void RunStarted(ITestAdaptor testsToRun)
-            {
-            }
-
-            public void RunFinished(ITestResultAdaptor result)
-            {
-                EditorApplication.Exit(result.FailCount == 0 ? 0 : 1);
-            }
-
-            public void TestStarted(ITestAdaptor test)
-            {
-            }
-
-            public void TestFinished(ITestResultAdaptor result)
-            {
-            }
         }
     }
 }

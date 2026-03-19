@@ -119,7 +119,7 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &139641262
+--- !u!1 &1020101278
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -127,19 +127,68 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 139641275}
-  - component: {fileID: 139641274}
-  - component: {fileID: 139641273}
-  - component: {fileID: 139641272}
-  - component: {fileID: 139641271}
-  - component: {fileID: 139641270}
-  - component: {fileID: 139641269}
-  - component: {fileID: 139641268}
-  - component: {fileID: 139641267}
-  - component: {fileID: 139641266}
-  - component: {fileID: 139641265}
-  - component: {fileID: 139641264}
-  - component: {fileID: 139641263}
+  - component: {fileID: 1020101280}
+  - component: {fileID: 1020101279}
+  m_Layer: 0
+  m_Name: GlitchVolume
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1020101279
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1020101278}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.Volume
+  m_IsGlobal: 1
+  priority: 0
+  blendDistance: 0
+  weight: 1
+  sharedProfile: {fileID: 11400000, guid: a2d81543c3546b741a062491fc48da3c, type: 2}
+--- !u!4 &1020101280
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1020101278}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1526444594}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1526444581
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1526444594}
+  - component: {fileID: 1526444593}
+  - component: {fileID: 1526444592}
+  - component: {fileID: 1526444591}
+  - component: {fileID: 1526444590}
+  - component: {fileID: 1526444589}
+  - component: {fileID: 1526444588}
+  - component: {fileID: 1526444587}
+  - component: {fileID: 1526444586}
+  - component: {fileID: 1526444585}
+  - component: {fileID: 1526444584}
+  - component: {fileID: 1526444583}
+  - component: {fileID: 1526444582}
   m_Layer: 0
   m_Name: Project404_Managers
   m_TagString: Untagged
@@ -147,13 +196,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &139641263
+--- !u!114 &1526444582
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 139641262}
+  m_GameObject: {fileID: 1526444581}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 80591a99fcb8aa745ad9407d4caa24e3, type: 3}
@@ -165,24 +214,24 @@ MonoBehaviour:
   bootToMainMenu: 1
   mainMenuSceneName: MainMenu
   respawnStability: 65
-  sceneTransitionService: {fileID: 139641274}
-  checkpointSaveService: {fileID: 139641273}
-  gameSettingsService: {fileID: 139641272}
-  objectiveTracker: {fileID: 139641271}
-  puzzleSystem: {fileID: 139641270}
-  loreArchive: {fileID: 139641269}
-  mentalStateSystem: {fileID: 139641268}
-  glitchDirector: {fileID: 139641267}
-  audioStateController: {fileID: 139641266}
-  enemyDirector: {fileID: 139641265}
-  phoneTerminalSystem: {fileID: 139641264}
---- !u!114 &139641264
+  sceneTransitionService: {fileID: 1526444593}
+  checkpointSaveService: {fileID: 1526444592}
+  gameSettingsService: {fileID: 1526444591}
+  objectiveTracker: {fileID: 1526444590}
+  puzzleSystem: {fileID: 1526444589}
+  loreArchive: {fileID: 1526444588}
+  mentalStateSystem: {fileID: 1526444587}
+  glitchDirector: {fileID: 1526444586}
+  audioStateController: {fileID: 1526444585}
+  enemyDirector: {fileID: 1526444584}
+  phoneTerminalSystem: {fileID: 1526444583}
+--- !u!114 &1526444583
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 139641262}
+  m_GameObject: {fileID: 1526444581}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f8c738f94d546d24697dde08a2efc299, type: 3}
@@ -192,25 +241,25 @@ MonoBehaviour:
   objectiveTracker: {fileID: 0}
   puzzleSystem: {fileID: 0}
   loreArchive: {fileID: 0}
---- !u!114 &139641265
+--- !u!114 &1526444584
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 139641262}
+  m_GameObject: {fileID: 1526444581}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3c639d23fed54a64d8b3a6ae462bddeb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Project404.Runtime::Project404.Runtime.Core.EnemyDirector
---- !u!114 &139641266
+--- !u!114 &1526444585
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 139641262}
+  m_GameObject: {fileID: 1526444581}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3a870582b24b41d4ebdd9092568c8a99, type: 3}
@@ -220,31 +269,31 @@ MonoBehaviour:
   suspenseSnapshot: {fileID: 0}
   chaseSnapshot: {fileID: 0}
   transitionSeconds: 0.5
---- !u!114 &139641267
+--- !u!114 &1526444586
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 139641262}
+  m_GameObject: {fileID: 1526444581}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 62d5f433630b965468a256656d97e967, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Project404.Runtime::Project404.Runtime.Core.GlitchDirector
   mentalStateSystem: {fileID: 0}
-  glitchVolume: {fileID: 1161725885}
+  glitchVolume: {fileID: 1020101279}
   targetCamera: {fileID: 0}
   minFieldOfView: 55
   maxFieldOfView: 68
   swayAmplitude: 0.15
---- !u!114 &139641268
+--- !u!114 &1526444587
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 139641262}
+  m_GameObject: {fileID: 1526444581}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 40da9abc387f2e94ea2aca22e7ffb974, type: 3}
@@ -252,147 +301,98 @@ MonoBehaviour:
   m_EditorClassIdentifier: Project404.Runtime::Project404.Runtime.Core.MentalStateSystem
   maxStability: 100
   recoveryPerSecond: 1.5
---- !u!114 &139641269
+--- !u!114 &1526444588
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 139641262}
+  m_GameObject: {fileID: 1526444581}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9abe7fa328287934cbc64413c9255ff7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Project404.Runtime::Project404.Runtime.Core.LoreArchive
---- !u!114 &139641270
+--- !u!114 &1526444589
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 139641262}
+  m_GameObject: {fileID: 1526444581}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1df988c9da4ef12489952578482c388c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Project404.Runtime::Project404.Runtime.Core.PuzzleSystem
---- !u!114 &139641271
+--- !u!114 &1526444590
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 139641262}
+  m_GameObject: {fileID: 1526444581}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d20a51629998c994ba69176b54e1cb74, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Project404.Runtime::Project404.Runtime.Core.ObjectiveTracker
---- !u!114 &139641272
+--- !u!114 &1526444591
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 139641262}
+  m_GameObject: {fileID: 1526444581}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8482ad806e40d064892c6123cdf7e1c5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Project404.Runtime::Project404.Runtime.Core.GameSettingsService
-  checkpointSaveService: {fileID: 139641273}
---- !u!114 &139641273
+  checkpointSaveService: {fileID: 1526444592}
+--- !u!114 &1526444592
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 139641262}
+  m_GameObject: {fileID: 1526444581}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2003f2e1b47bafd4a9eaf09f383b8c06, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Project404.Runtime::Project404.Runtime.Core.CheckpointSaveService
   saveFileName: project404_save.json
---- !u!114 &139641274
+--- !u!114 &1526444593
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 139641262}
+  m_GameObject: {fileID: 1526444581}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e995e01b79bf87b468345b208511c5da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Project404.Runtime::Project404.Runtime.Core.SceneTransitionService
---- !u!4 &139641275
+--- !u!4 &1526444594
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 139641262}
+  m_GameObject: {fileID: 1526444581}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1161725886}
+  - {fileID: 1020101280}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1161725884
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1161725886}
-  - component: {fileID: 1161725885}
-  m_Layer: 0
-  m_Name: GlitchVolume
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1161725885
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1161725884}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.Volume
-  m_IsGlobal: 1
-  priority: 0
-  blendDistance: 0
-  weight: 1
-  sharedProfile: {fileID: 11400000, guid: a2d81543c3546b741a062491fc48da3c, type: 2}
---- !u!4 &1161725886
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1161725884}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 139641275}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 139641275}
+  - {fileID: 1526444594}

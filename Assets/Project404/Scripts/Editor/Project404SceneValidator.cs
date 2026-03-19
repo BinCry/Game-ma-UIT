@@ -223,6 +223,9 @@ namespace Project404.Editor
 
             ValidateChapterExit(scene, entry, "chapter.campus_exterior");
             ValidateObjectiveTrigger(scene, entry, "obj.chapter.b_storage");
+            RequireSceneObjectContaining(scene, entry, "ArchiveLabel");
+            RequireSceneObjectContaining(scene, entry, "FilingCabinet");
+            RequireSceneObjectContaining(scene, entry, "Pallet");
         }
 
         private static void ValidateCampusExteriorScene(Scene scene, SceneValidationEntry entry)
@@ -238,6 +241,11 @@ namespace Project404.Editor
 
             ValidateChapterExit(scene, entry, "chapter.e_main");
             ValidateObjectiveTrigger(scene, entry, "obj.chapter.campus_exterior");
+            RequireSceneObjectContaining(scene, entry, "DirectionalTotem");
+            RequireSceneObjectContaining(scene, entry, "RoadSign");
+            RequireSceneObjectContaining(scene, entry, "ShuttleStop");
+            RequireSceneObjectContaining(scene, entry, "CrosswalkStripe");
+            ValidateCampusArchitecture(scene, entry);
         }
 
         private static void ValidateEMainScene(Scene scene, SceneValidationEntry entry)
@@ -254,6 +262,9 @@ namespace Project404.Editor
             ValidateChapterExit(scene, entry, "chapter.central_library");
             ValidateObjectiveTrigger(scene, entry, "obj.chapter.e_main");
             ValidateTerminalAccessPoint(scene, entry, "ELEVATOR::E_CORE");
+            RequireSceneObjectContaining(scene, entry, "TurnstilePedestal");
+            RequireSceneObjectContaining(scene, entry, "ElevatorIndicator");
+            RequireSceneObjectContaining(scene, entry, "InfoKiosk");
         }
 
         private static void ValidateCentralLibraryScene(Scene scene, SceneValidationEntry entry)
@@ -269,6 +280,9 @@ namespace Project404.Editor
             ValidateChapterExit(scene, entry, "chapter.c_maze");
             ValidateObjectiveTrigger(scene, entry, "obj.chapter.central_library");
             ValidateTerminalAccessPoint(scene, entry, "CENTRAL::ARCHIVE");
+            RequireSceneObjectContaining(scene, entry, "StudyBooth");
+            RequireSceneObjectContaining(scene, entry, "ReturnBin");
+            RequireSceneObjectContaining(scene, entry, "BookCart");
         }
 
         private static void ValidateCMazeScene(Scene scene, SceneValidationEntry entry)
@@ -285,6 +299,9 @@ namespace Project404.Editor
             ValidateChapterExit(scene, entry, "chapter.e_floor13");
             ValidateObjectiveTrigger(scene, entry, "obj.chapter.c_maze");
             ValidateTerminalAccessPoint(scene, entry, "C_HALL::CACHE");
+            RequireSceneObjectContaining(scene, entry, "WallClock");
+            RequireSceneObjectContaining(scene, entry, "LooseBackpack");
+            RequireSceneObjectContaining(scene, entry, "ProjectorBody");
         }
 
         private static void ValidateFloor13Scene(Scene scene, SceneValidationEntry entry)
@@ -301,6 +318,9 @@ namespace Project404.Editor
             ValidateChapterExit(scene, entry, "chapter.a_serverroom");
             ValidateObjectiveTrigger(scene, entry, "obj.chapter.e_floor13");
             ValidateTerminalAccessPoint(scene, entry, "FLOOR13::REALITY");
+            RequireSceneObjectContaining(scene, entry, "FloatingMonitor");
+            RequireSceneObjectContaining(scene, entry, "RollingChair");
+            RequireSceneObjectContaining(scene, entry, "RiftCable");
         }
 
         private static void ValidateServerRoomScene(Scene scene, SceneValidationEntry entry)
@@ -313,6 +333,9 @@ namespace Project404.Editor
             RequireCount<EndingTrigger>(scene, entry, 2, "EndingTrigger");
 
             ValidateTerminalAccessPoint(scene, entry, "ROOT::COMPILER");
+            RequireSceneObjectContaining(scene, entry, "ControlCabinet");
+            RequireSceneObjectContaining(scene, entry, "CableTray");
+            RequireSceneObjectContaining(scene, entry, "WarningStripe");
         }
 
         private static void ValidateSharedGameplayScene(Scene scene, SceneValidationEntry entry, bool requiresTerminal, bool requiresChase, bool requiresFinaleTriggers)
@@ -487,6 +510,85 @@ namespace Project404.Editor
             }
 
             return components[0];
+        }
+
+        private static void RequireSceneObjectContaining(Scene scene, SceneValidationEntry entry, string fragment)
+        {
+            if (string.IsNullOrWhiteSpace(fragment))
+            {
+                return;
+            }
+
+            var found = scene.GetRootGameObjects()
+                .SelectMany(root => root.GetComponentsInChildren<Transform>(true))
+                .Any(transform => transform != null && transform.name.IndexOf(fragment, StringComparison.OrdinalIgnoreCase) >= 0);
+
+            if (!found)
+            {
+                entry.Errors.Add($"Expected at least one scene object containing '{fragment}' in scene '{entry.SceneName}'.");
+            }
+        }
+
+        private static void ValidateCampusArchitecture(Scene scene, SceneValidationEntry entry)
+        {
+            ValidateArchitectureSeparation(scene, entry, "BlockA", "BlockB", 0.15f);
+            ValidateArchitectureSeparation(scene, entry, "BlockA", "BlockC", 0.15f);
+            ValidateArchitectureSeparation(scene, entry, "BlockA", "BlockE", 0.15f);
+            ValidateArchitectureSeparation(scene, entry, "BlockB", "BlockC", 0.15f);
+            ValidateArchitectureSeparation(scene, entry, "BlockB", "ServiceHouse", 0.15f);
+            ValidateArchitectureSeparation(scene, entry, "BlockC", "BlockE", 0.15f);
+            ValidateArchitectureSeparation(scene, entry, "DoanOffice", "ServiceHouse", 0.15f);
+        }
+
+        private static void ValidateArchitectureSeparation(Scene scene, SceneValidationEntry entry, string prefixA, string prefixB, float padding)
+        {
+            if (!TryGetBoundsByPrefix(scene, prefixA, out var boundsA))
+            {
+                entry.Errors.Add($"Missing architecture group '{prefixA}' in scene '{entry.SceneName}'.");
+                return;
+            }
+
+            if (!TryGetBoundsByPrefix(scene, prefixB, out var boundsB))
+            {
+                entry.Errors.Add($"Missing architecture group '{prefixB}' in scene '{entry.SceneName}'.");
+                return;
+            }
+
+            if (BoundsIntersectXZ(boundsA, boundsB, padding))
+            {
+                entry.Errors.Add($"Architecture groups '{prefixA}' and '{prefixB}' are overlapping in scene '{entry.SceneName}'.");
+            }
+        }
+
+        private static bool TryGetBoundsByPrefix(Scene scene, string prefix, out Bounds bounds)
+        {
+            var renderers = scene.GetRootGameObjects()
+                .SelectMany(root => root.GetComponentsInChildren<Renderer>(true))
+                .Where(renderer => renderer != null && renderer.name.StartsWith(prefix, StringComparison.Ordinal))
+                .ToArray();
+
+            if (renderers.Length == 0)
+            {
+                bounds = default;
+                return false;
+            }
+
+            bounds = renderers[0].bounds;
+            for (var i = 1; i < renderers.Length; i++)
+            {
+                bounds.Encapsulate(renderers[i].bounds);
+            }
+
+            return true;
+        }
+
+        private static bool BoundsIntersectXZ(Bounds a, Bounds b, float padding)
+        {
+            var aMin = a.min - new Vector3(padding, 0f, padding);
+            var aMax = a.max + new Vector3(padding, 0f, padding);
+            var bMin = b.min;
+            var bMax = b.max;
+            return aMin.x <= bMax.x && aMax.x >= bMin.x && aMin.z <= bMax.z && aMax.z >= bMin.z;
         }
 
         private static void RequireReference(Component component, string fieldName, SceneValidationEntry entry, string label)
