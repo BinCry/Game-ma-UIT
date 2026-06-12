@@ -2,6 +2,11 @@
 
 `PROJECT 404 - KÝ ỨC BỊ XÓA` là game horror 3D bối cảnh UIT ban đêm, hiện đang ở trạng thái `playable vertical slice` với hệ menu, pause, settings, save/resume, terminal puzzle, stealth nhẹ và bộ scene blockout có thể chạy trong Unity.
 
+[![Unity](https://img.shields.io/badge/Unity-000000?style=for-the-badge&logo=unity&logoColor=white)](https://unity.com/)
+[![C#](https://img.shields.io/badge/C%23-239120?style=for-the-badge&logo=c-sharp&logoColor=white)](https://docs.microsoft.com/en-us/dotnet/csharp/)
+[![URP](https://img.shields.io/badge/URP-8A2BE2?style=for-the-badge&logo=unity&logoColor=white)](https://unity.com/srp/universal-render-pipeline)
+[![GitHub Actions](https://img.shields.io/badge/CI%2FCD-2088FF?style=for-the-badge&logo=github-actions&logoColor=white)](https://github.com/features/actions)
+
 ## Trạng thái hiện tại
 - Gameplay loop chính đã chạy được từ `Bootstrap` sang các chapter scene.
 - Có `Main Menu`, `Pause Menu`, `Settings`, `Save/Resume` và flow quay lại chapter gần nhất qua checkpoint.
